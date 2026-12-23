@@ -1,0 +1,39 @@
+/* Margem — tokens de identidade. Fonte única de cor, letra e medida. */
+@font-face{font-family:"Literata";src:url(../fontes/literata-latin-wght-normal.woff2) format("woff2");font-weight:200 900}
+@font-face{font-family:"Literata";src:url(../fontes/literata-latin-wght-italic.woff2) format("woff2");font-weight:200 900;font-style:italic}
+@font-face{font-family:"Atkinson Next";src:url(../fontes/atkinson-hyperlegible-next-latin-wght-normal.woff2) format("woff2");font-weight:200 800}
+@font-face{font-family:"Atkinson Next";src:url(../fontes/atkinson-hyperlegible-next-latin-wght-italic.woff2) format("woff2");font-weight:200 800;font-style:italic}
+:root{
+  color-scheme:light;
+  --ui:"Atkinson Next",system-ui,sans-serif;
+  --texto:"Literata",Georgia,serif;
+  /* marca */
+  --caneta:#2a3ad0;          /* azul de caneta: ação e marca */
+  --caneta-forte:#1c2796;
+  --trilho:#202da8;          /* barra lateral */
+  --trilho-2:#3140c4;
+  --trilho-tinta:#ffffff;
+  --trilho-suave:#cfd5ff;
+  /* superfícies */
+  --mesa:#e6e7ec;            /* fundo onde as páginas repousam */
+  --folha:#ffffff;
+  --painel:#f6f6f9;
+  --tinta:#15172b;
+  --tinta-2:#565a72;
+  --linha:#d3d5de;
+  --realce:#e4e7ff;
+  --alerta:#b3203e;
+  /* abas e marca-textos: as cinco cores do estudo */
+  --amarelo:#ffd12e; --rosa:#ff6f9c; --verde:#45c486; --ceu:#4fb4f0; --laranja:#ff9440;
+  --r:8px; --r2:14px;
+  --sombra:0 1px 2px #15172b1f,0 6px 20px #15172b14;
+  --sombra-alta:0 2px 6px #15172b26,0 18px 50px #15172b33;
+}
+:root[data-tema=escuro]{
+  color-scheme:dark;
+  --caneta:#93a0ff; --caneta-forte:#b9c1ff;
+  --trilho:#161c5c; --trilho-2:#28318a;
+  --mesa:#101223; --folha:#1c1f36; --painel:#171a2e;
+  --tinta:#eceefa; --tinta-2:#a5aac8; --linha:#33375a; --realce:#2a3066; --alerta:#ff8ba0;
+  --sombra:0 1px 2px #0006,0 6px 20px #0005; --sombra-alta:0 2px 6px #0007,0 18px 50px #000a;
+}

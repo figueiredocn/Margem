@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="azul">#2a3ad0</color>
+  <style name="Margem" parent="@android:style/Theme.Material.Light.NoActionBar">
+    <item name="android:colorPrimary">#202da8</item><item name="android:colorPrimaryDark">#202da8</item><item name="android:colorAccent">#2a3ad0</item>
+    <item name="android:windowBackground">@color/azul</item><item name="android:statusBarColor">#202da8</item><item name="android:navigationBarColor">#202da8</item>
+  </style>
+</resources>

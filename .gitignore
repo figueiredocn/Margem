@@ -1,0 +1,19 @@
+# chaves e senhas: nunca vão para o repositório
+*.jks
+*.keystore
+*.key
+*.key.pub
+*senha*.txt
+.env*
+# gerados
+node_modules/
+target/
+Margem-programa/web/
+Margem-programa/src-tauri/gen/
+*.apk
+*.exe
+*.sig
+latest.json
+# material de estudo e sobras
+dados da engenharia reversa/
+_to_delete/

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Margem", "version": "1.2.0", "identifier": "br.figueiredocn.margem",
+  "build": { "frontendDist": "../web" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [{ "label": "main", "url": "Margem.html", "title": "Margem", "width": 1360, "height": 860, "minWidth": 420, "minHeight": 560, "center": true, "dragDropEnabled": false }],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self' blob:; worker-src blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.github.com ipc: http://ipc.localhost blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'",
+      "dangerousDisableAssetCspModification": ["style-src"]
+    }
+  },
+  "plugins": { "updater": { "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDUwNENDREUzRjIyRENEMjMKUldRanpTM3k0ODFNVUdZZzFnSU1yWEdhcEV2OUxLZDdMdTdGNmNQbWZLandISjJNNDdScEI4ejEK", "endpoints": ["https://github.com/figueiredocn/Margem/releases/latest/download/latest.json"], "windows": { "installMode": "passive" } } },
+  "bundle": {
+    "createUpdaterArtifacts": true,
+    "active": true, "targets": ["nsis"], "publisher": "figueiredocn", "category": "Education", "copyright": "figueiredocn",
+    "shortDescription": "Leitor de PDF, notas e referências", "icon": ["icons/32x32.png", "icons/128x128.png", "icons/icon.png", "icons/icon.ico"],
+    "windows": { "webviewInstallMode": { "type": "downloadBootstrapper", "silent": true },
+      "nsis": { "installMode": "currentUser", "languages": ["PortugueseBR"], "installerIcon": "icons/icon.ico", "headerImage": "instalador/topo.bmp", "sidebarImage": "instalador/lateral.bmp", "installerHooks": "instalador/ganchos.nsh", "startMenuFolder": "Margem" } }
+  }
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Margem</title>
+<link rel="icon" href="identidade/icone-gatinhos-128.png" type="image/png">
+<link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<nav id="trilho" aria-label="Principal">
+  <button id="marca" title="Margem"></button>
+  <button id="abre-busca" data-ic="buscar" title="Buscar tudo (Ctrl+K)"><span>Buscar tudo</span></button>
+  <button data-v="biblioteca" data-ic="biblioteca" title="Biblioteca"><span>Biblioteca</span></button>
+  <button data-v="indice" data-ic="indice" title="Índice de referências"><span>Índice</span></button>
+  <button id="voltar-trab" data-ic="dupla" title="Voltar ao estudo" hidden><span>Voltar ao estudo</span></button>
+  <div class="mat-cab"><span>Matérias</span><button id="nova-pasta" class="i" data-ic="mais" title="Nova matéria" aria-label="Nova matéria"></button></div>
+  <div id="pastas"></div>
+  <div class="pe"><button id="ver-lixo" data-ic="lixo" title="Lixeira"><span>Lixeira</span></button><button id="mais-trilho" data-ic="pontos" title="Ajustes e cópia de segurança"><span>Ajustes e cópia</span></button></div>
+</nav>
+<main>
+<section id="v-biblioteca">
+  <header class="cab"><h1 id="bib-titulo">Biblioteca</h1><div id="bib-acoes"><button id="nova-nota" class="b" data-ic="mais">Criar</button><button id="importar" class="b forte" data-ic="subir">Importar</button></div></header>
+  <div id="continuar" hidden></div>
+  <div class="filtros"><div id="bib-tipos" class="seg"><button data-t="">Tudo</button><button data-t="docs">PDFs</button><button data-t="notas">Notas</button><button data-t="ler">Para ler</button><button data-t="lendo">Lendo</button><button data-t="lido">Lidos</button><button data-t="fav">Favoritos</button></div><input id="bib-q" type="search" placeholder="Filtrar por título ou etiqueta" aria-label="Filtrar"><select id="bib-ordem" aria-label="Ordenar"><option value="recente">Mais recentes</option><option value="nome">Por nome</option><option value="criado">Por data de entrada</option></select></div>
+  <div id="grade"></div>
+</section>
+<section id="v-indice" hidden>
+  <header class="cab"><h1>Índice de referências</h1><div><button id="indice-novo" class="b" data-ic="mais">Novo termo</button><button id="indice-rev" class="b forte" data-ic="carta">Revisar</button><button id="indice-pr" class="b" data-ic="imprimir">Imprimir</button><button id="indice-md" class="b" data-ic="baixar">Baixar em Markdown</button></div></header>
+  <div class="filtros"><div id="indice-modo" class="seg"><button data-i="refs">Referências</button><button data-i="termos">Glossário</button></div><input id="indice-q" type="search" placeholder="Filtrar por tema, trecho ou anotação" aria-label="Filtrar índice"><select id="indice-doc" aria-label="Filtrar por PDF"></select></div>
+  <div id="indice-c"></div>
+</section>
+<section id="v-trabalho" hidden>
+  <div id="ferramentas" role="toolbar" aria-label="Ferramentas">
+    <button data-f="sel" data-ic="cursor" title="Selecionar e digitar (V)"><span>Selecionar</span></button><button data-f="marca" data-ic="marca" title="Marca-texto (M)"><span>Marcar</span></button><button data-f="caneta" data-ic="caneta" title="Caneta (P)"><span>Caneta</span></button><button data-f="borracha" data-ic="borracha" title="Borracha (B)"><span>Borracha</span></button><button data-f="laco" data-ic="laco" title="Selecionar escrita (L)"><span>Laço</span></button><button data-f="texto" data-ic="texto" title="Digitar sobre o PDF (T)"><span>Texto</span></button><button data-f="recorte" data-ic="recorte" title="Recortar figura ou tabela do PDF (X)"><span>Recorte</span></button>
+    <div id="cores-f" class="cores"></div><div id="favoritas"></div>
+    <span class="esp-flex"></span>
+    <button id="desfazer" data-ic="desfazer" title="Desfazer (Ctrl+Z)" aria-label="Desfazer"></button><button id="refazer" data-ic="refazer" title="Refazer (Ctrl+Y)" aria-label="Refazer"></button>
+    <div id="modos" class="seg"><button data-m="pdf" data-ic="so_pdf" title="Só o PDF"><span>PDF</span></button><button data-m="dupla" data-ic="dupla" title="PDF e nota lado a lado"><span>Os dois</span></button><button data-m="nota" data-ic="nota" title="Só a nota"><span>Nota</span></button></div>
+  </div>
+  <div id="lados">
+    <section id="lado-pdf" aria-label="PDF">
+      <header class="sub"><button id="b-painel" class="i" data-ic="painel" title="Mostrar o índice deste PDF" aria-label="Índice deste PDF"></button><button id="doc-titulo" title="Trocar de PDF"></button><label class="pg"><input id="pag" inputmode="numeric" aria-label="Página"><span id="pags"></span></label><button id="b-marcador" class="i" data-ic="marcador" title="Marcar esta página (D)" aria-label="Marcar esta página"></button><button id="b-voz" class="i" data-ic="som" title="Ouvir a partir daqui (O)" aria-label="Ouvir a partir daqui"></button><button id="zmenos" class="i" data-ic="menos" title="Diminuir" aria-label="Diminuir zoom"></button><button id="zoom" title="Ajustar à largura">100%</button><button id="zmais" class="i" data-ic="mais" title="Aumentar" aria-label="Aumentar zoom"></button><button id="pdf-mais" class="i" data-ic="pontos" title="Mais opções" aria-label="Mais opções do PDF"></button></header>
+      <div class="corpo"><aside id="painel"><nav class="seg"><button data-a="refs">Referências</button><button data-a="sumario">Sumário</button><button data-a="paginas">Páginas</button><button data-a="busca">Buscar</button></nav><div id="painel-c"></div></aside>
+      <div id="pdf-rolagem" tabindex="0"><div id="pdf-paginas"></div><div id="pdf-vazio" class="vazio"><h2>Nenhum PDF ao lado</h2><p>Abra um para ler e citar trechos nesta nota.</p><button id="escolher-pdf" class="b forte">Escolher PDF</button></div></div>
+      <button id="voltar-p" hidden data-ic="voltar"><span></span></button></div>
+    </section>
+    <div id="divisor" role="separator" aria-label="Ajustar divisão"></div>
+    <section id="lado-nota" aria-label="Nota">
+      <header class="sub"><input id="n-titulo" placeholder="Título da nota" aria-label="Título da nota"><span id="n-salvo" role="status"></span><button id="b-gravar" class="i" title="Gravar áudio" aria-label="Gravar áudio" hidden></button><button id="b-pro" title="Mostrar todas as ferramentas de documento">Profissional</button><button id="nota-mais" class="i" data-ic="pontos" title="Folha, exportar e trocar de nota" aria-label="Opções da nota"></button></header>
+      <div id="formatos" role="toolbar" aria-label="Formatação" hidden></div>
+      <div id="localizar" role="search" hidden><input id="lo-q" placeholder="Localizar" aria-label="Localizar"><span id="lo-n" role="status"></span><button class="i" data-l="a" data-ic="voltar" title="Anterior" aria-label="Anterior"></button><button class="i vira" data-l="p" data-ic="voltar" title="Próximo (Enter)" aria-label="Próximo"></button><input id="lo-s" placeholder="Trocar por" aria-label="Trocar por"><button class="b" data-l="s">Trocar</button><button class="b" data-l="t">Trocar todos</button><label><input id="lo-ex" type="checkbox">Diferenciar acentos e maiúsculas</label><button class="i" data-l="x" data-ic="fechar" title="Fechar" aria-label="Fechar"></button></div>
+      <div id="audios" hidden></div>
+      <div id="nota-area"><aside id="navega" hidden></aside><div id="nota-rolagem"><div id="nota-corpo" hidden><div id="folha-caixa"><div id="folha"><div id="cab-pag" aria-hidden="true"></div><div id="editor"></div><div id="rodapes" hidden></div><div id="limites" aria-hidden="true"></div><svg id="tinta-nota"></svg><div id="surf-nota" class="surf"></div></div></div></div><div id="nota-vazia" class="vazio"><h2>Nenhuma nota aberta</h2></div></div></div>
+      <div id="quadro" hidden><div id="q-barra" role="toolbar" aria-label="Ferramentas do quadro"></div><div id="q-palco" tabindex="0" aria-label="Quadro"></div><div id="q-dica"></div><div id="q-acoes" class="pop" hidden></div></div>
+      <footer id="status-nota" hidden><span id="st-num"></span><span class="esp-flex"></span><button data-z="-" title="Diminuir">–</button><button data-z="0" id="st-zoom" title="Ajustar à largura"></button><button data-z="+" title="Aumentar">+</button></footer>
+    </section>
+  </div>
+</section>
+</main>
+<input id="arquivo" type="file" accept="application/pdf,.pdf,.epub,.fb2,.zip,.mobi,.azw,.azw3,.prc,.cbz,.jpg,.jpeg,.png,.webp,.docx,.txt,.md,.html,.htm" multiple hidden><input id="copia" type="file" accept=".margem,.zip" hidden><input id="imagem" type="file" accept="image/*" hidden>
+<div id="ocupado" role="status" hidden></div><div id="toasts" aria-live="polite"></div>
+<script src="vendor/pdf.min.js"></script><script src="vendor/pdf.worker.texto.js"></script><script src="vendor/pdf-lib.min.js"></script><script src="vendor/fflate.js"></script><script src="vendor/editor.min.js"></script><script src="vendor/fonte-quadro.js"></script><script src="vendor/guia.js"></script><script src="vendor/simbolos.js"></script><script src="js/versao.js"></script>
+<script src="js/util.js"></script><script src="js/nativo.js"></script><script src="js/android.js"></script><script src="js/banco.js"></script><script src="js/tinta.js"></script><script src="js/leitor.js"></script><script src="js/referencias.js"></script><script src="js/cofre.js"></script><script src="js/sinc.js"></script><script src="js/livros.js"></script><script src="js/leitura.js"></script><script src="js/audio.js"></script><script src="js/estudo.js"></script><script src="js/caneta.js"></script><script src="js/quadro.js"></script><script src="js/notas.js"></script><script src="js/faixa.js"></script><script src="js/word.js"></script><script src="js/biblioteca.js"></script><script src="js/exportar.js"></script><script src="js/atualizar.js"></script><script src="js/gatos.js"></script><script src="js/app.js"></script>
+</body>
+</html>

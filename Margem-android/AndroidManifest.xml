@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="br.figueiredocn.margem" android:versionCode="10200" android:versionName="1.2.0">
+  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34"/>
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+  <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+  <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+  <uses-feature android:name="android.hardware.microphone" android:required="false"/>
+  <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
+  <queries><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent></queries>
+  <application android:label="Margem" android:icon="@mipmap/icone" android:theme="@style/Margem" android:allowBackup="false" android:hardwareAccelerated="true" android:largeHeap="true">
+    <activity android:name=".Principal" android:exported="true" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize"
+      android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|fontScale|locale|layoutDirection">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+      <intent-filter android:label="Abrir na Margem"><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><data android:scheme="content"/><data android:mimeType="application/pdf"/><data android:mimeType="application/epub+zip"/><data android:mimeType="application/x-mobipocket-ebook"/><data android:mimeType="application/x-fictionbook+xml"/><data android:mimeType="application/vnd.comicbook+zip"/></intent-filter>
+      <intent-filter android:label="Guardar na Margem"><action android:name="android.intent.action.SEND"/><action android:name="android.intent.action.SEND_MULTIPLE"/><category android:name="android.intent.category.DEFAULT"/><data android:mimeType="application/pdf"/><data android:mimeType="application/epub+zip"/><data android:mimeType="image/*"/></intent-filter>
+    </activity>
+    <provider android:name=".Saida" android:authorities="br.figueiredocn.margem.saida" android:exported="false" android:grantUriPermissions="true"/>
+  </application>
+</manifest>
